@@ -1,0 +1,189 @@
+[
+  {
+    "id": "ocr_00",
+    "image": "ocr_00.jpg",
+    "group": "core",
+    "fields": {
+      "number": "001095012345",
+      "full_name": "NGUYỄN VĂN AN",
+      "date_of_birth": "15/04/1995",
+      "sex": "Nam",
+      "nationality": "Việt Nam",
+      "place_of_origin": "Ba Đình, Hà Nội",
+      "place_of_residence": "Số 12 Hàng Bông, P. Hàng Bông, Q. Hoàn Kiếm, Hà Nội",
+      "expiry_date": "15/04/2035"
+    }
+  },
+  {
+    "id": "ocr_01",
+    "image": "ocr_01.jpg",
+    "group": "core",
+    "fields": {
+      "personal_identification_features": "Sẹo chấm cách 1,5 cm sau đuôi lông mày trái",
+      "issue_date": "15/09/2022",
+      "issuing_authority": "CỤC TRƯỞNG CỤC CẢNH SÁT QUẢN LÝ HÀNH CHÍNH VỀ TRẬT TỰ XÃ HỘI"
+    }
+  },
+  {
+    "id": "ocr_02",
+    "image": "ocr_02.jpg",
+    "group": "core",
+    "fields": {
+      "number": "037095018246",
+      "full_name": "TRẦN MINH ĐỨC",
+      "date_of_birth": "25/11/1995",
+      "sex": "Nam",
+      "nationality": "Việt Nam",
+      "place_of_origin": "TP. Ninh Bình, Tỉnh Ninh Bình",
+      "place_of_residence": "124 Trần Hưng Đạo, P. Đông Thành, TP. Ninh Bình",
+      "expiry_date": "25/11/2035"
+    }
+  },
+  {
+    "id": "ocr_03",
+    "image": "ocr_03.jpg",
+    "group": "core",
+    "fields": {
+      "number": "001095012345",
+      "full_name": "NGUYỄN VĂN MINH",
+      "date_of_birth": "15/08/1995",
+      "sex": "Nam",
+      "nationality": "Việt Nam",
+      "place_of_origin": "Phường Đồng Xuân, Quận Hoàn Kiếm, Thành phố Hà Nội",
+      "place_of_residence": "Số 45 Hàng Đường, Phường Hàng Đào, Quận Hoàn Kiếm, Thành phố Hà Nội",
+      "expiry_date": "15/08/2035"
+    }
+  },
+  {
+    "id": "val_000",
+    "image": "val_000.jpg",
+    "group": "extra",
+    "fields": {
+      "issue_date": "18/09/2023",
+      "personal_identification_features": "Nốt ruồi cách 1.5 cm dưới sau đuôi mắt trái"
+    }
+  },
+  {
+    "id": "val_001",
+    "image": "val_001.jpg",
+    "group": "extra",
+    "fields": {
+      "issue_date": "18/04/2022",
+      "personal_identification_features": "Sẹo chấm 1cm dưới đuôi mắt trái"
+    }
+  },
+  {
+    "id": "val_002",
+    "image": "val_002.jpg",
+    "group": "extra",
+    "fields": {
+      "issue_date": "18/04/2022",
+      "personal_identification_features": "Nốt ruồi cách 1cm dưới sau đuôi mắt trái"
+    }
+  },
+  {
+    "id": "val_004",
+    "image": "val_004.jpg",
+    "group": "extra",
+    "fields": {
+      "issue_date": "15/08/2022",
+      "personal_identification_features": "Sẹo chấm cách 1,5 cm trên sau đuôi lông mày phải"
+    }
+  },
+  {
+    "id": "val_005",
+    "image": "val_005.jpg",
+    "group": "extra",
+    "fields": {
+      "number": "001095012345",
+      "full_name": "NGUYỄN HOÀNG MINH",
+      "date_of_birth": "15/08/1995",
+      "expiry_date": "15/08/2035",
+      "sex": "Nam",
+      "nationality": "Việt Nam"
+    }
+  },
+  {
+    "id": "val_006",
+    "image": "val_006.jpg",
+    "group": "extra",
+    "fields": {
+      "number": "001092012456",
+      "full_name": "NGUYỄN MINH KHANG",
+      "date_of_birth": "18/10/1992",
+      "expiry_date": "18/10/2032",
+      "sex": "Nam",
+      "nationality": "Việt Nam"
+    }
+  },
+  {
+    "id": "val_007",
+    "image": "val_007.jpg",
+    "group": "extra",
+    "fields": {
+      "number": "036201012345",
+      "full_name": "NGUYỄN VĂN MINH",
+      "date_of_birth": "15/08/1992",
+      "sex": "Nam",
+      "nationality": "Việt Nam"
+    }
+  },
+  {
+    "id": "val_008",
+    "image": "val_008.jpg",
+    "group": "extra",
+    "fields": {
+      "number": "036095012468",
+      "full_name": "NGUYỄN VĂN MINH",
+      "date_of_birth": "15/04/1995",
+      "expiry_date": "15/04/2035",
+      "sex": "Nam",
+      "nationality": "Việt Nam"
+    }
+  },
+  {
+    "id": "val_009",
+    "image": "val_009.jpg",
+    "group": "extra",
+    "fields": {
+      "number": "036095018247",
+      "full_name": "NGUYỄN MINH KHANG",
+      "date_of_birth": "15/08/1995",
+      "expiry_date": "15/08/2035",
+      "sex": "Nam",
+      "nationality": "Việt Nam"
+    }
+  },
+  {
+    "id": "qr_01",
+    "image": "qr_01.jpg",
+    "group": "qr",
+    "has_qr": true,
+    "fields": {
+      "number": "001099000123",
+      "full_name": "PHẠM QUỐC BẢO",
+      "date_of_birth": "20/05/1999",
+      "sex": "Nam",
+      "nationality": "Việt Nam",
+      "place_of_origin": "Hải Châu, Đà Nẵng",
+      "place_of_residence": "Số 88 Bạch Đằng, P. Hải Châu I, Q. Hải Châu, Đà Nẵng",
+      "expiry_date": "20/05/2039"
+    }
+  },
+  {
+    "id": "qr_02",
+    "image": "qr_02.jpg",
+    "group": "qr",
+    "has_qr": true,
+    "fields": {
+      "number": "079198000456",
+      "full_name": "LÊ THỊ MINH ANH",
+      "date_of_birth": "12/09/1998",
+      "sex": "Nữ",
+      "nationality": "Việt Nam",
+      "place_of_origin": "Quận 1, TP. Hồ Chí Minh",
+      "place_of_residence": "Số 25 Lê Lợi, P. Bến Nghé, Quận 1, TP. Hồ Chí Minh",
+      "expiry_date": "12/09/2038"
+    }
+  }
+]

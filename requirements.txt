@@ -1,0 +1,7 @@
+onnxruntime
+opencv-python-headless
+numpy
+pyclipper
+shapely
+pillow
+huggingface-hub
