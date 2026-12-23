@@ -46,7 +46,7 @@ Download the 4 required files before running inference or benchmarks:
 
 | Component | File | Source (Hugging Face) |
 |---|---|---|
-| 4-Corner Detector (`~10.5 MB`) | `model.onnx` (pass as `--corners`) | [chieneg/vietnamese-cccd-4corner-detector](https://huggingface.co/chieneg/vietnamese-cccd-4corner-detector) |
+| 4-Corner Detector (`~10.5 MB`) | `model.onnx` (pass as `--corners`) | [chieneg/vietnamese-ocr-cccd](https://huggingface.co/chieneg/vietnamese-ocr-cccd) |
 | Text Detector (`~9.5 MB`) | `onnx/PP-OCRv6_det_small.onnx` | [arankays/pp-ocrv6-small-onnx](https://huggingface.co/arankays/pp-ocrv6-small-onnx) |
 | Vietnamese Recognizer (`~20.3 MB`) | `rec_vi.onnx` | [antialberteinstein/PP-OCRv6-small-rec-vi](https://huggingface.co/antialberteinstein/PP-OCRv6-small-rec-vi) |
 | Vietnamese Dictionary (`~74 KB`) | `dict.txt` (18,796 chars) | [antialberteinstein/PP-OCRv6-small-rec-vi](https://huggingface.co/antialberteinstein/PP-OCRv6-small-rec-vi) |
