@@ -8,7 +8,7 @@ Fast, lightweight, pure-CPU OCR pipeline for **Vietnamese Citizen Identity Cards
 
 - **Card Localization & Rectification:** Detects the 4 corners of the CCCD (`front` / `back`) and perspective-warps it into a flat, standard-ratio card (`1280 × 807`).
 - **Tight Non-Text Region Detection & Masking:** Accurately locates and masks the portrait photo border, QR code, gold chip, red seal, and two separate fingerprint boxes while preserving original color for text regions.
-- **Fast Text Detection & Image-to-Text OCR:** Detects text boxes and extracts full Vietnamese text in **~1.17 s** (`det=703.0 ms + rec=471.8 ms`; **~1.44 s** end-to-end including 4-corner detection & masking on 4-core CPU).
+- **Fast Text Detection & Image-to-Text OCR:** Detects text boxes and extracts full Vietnamese text in **~1.17 s** (`det=703.0 ms + rec=471.8 ms`; **~1.44 s** end-to-end on a **4-core CPU**, using **~422–439 MB peak RAM** per single run, `~146 MB` after model load).
 
 ## Pipeline Architecture
 
@@ -84,7 +84,7 @@ python benchmark.py \
 
 ## Benchmark Results (`data/test/`)
 
-Measured on **15 synthetic test images** (**10 front** including **2 QR samples**, **5 back**, **80 labeled fields**) on **4-core CPU** with ONNX Runtime (`threads=4`).
+Measured on **15 synthetic test images** (**10 front** including **2 QR samples**, **5 back**, **80 labeled fields**) on a **4-core CPU** (`Intel Xeon @ 2.00GHz`, ONNX Runtime `threads=4`).
 
 ### Overall Summary
 
@@ -97,6 +97,7 @@ Measured on **15 synthetic test images** (**10 front** including **2 QR samples*
 | Average text boxes per card | **19.1** |
 | Latency breakdown (mean ms/image) | `card=141.3`, `mask=119.4`, `det=703.0`, `rec=471.8` |
 | Total end-to-end latency | **1,435.5 ms mean** (`2,091.1 ms P95`) |
+| Peak RAM (1 single run, 4-core CPU) | **~422–439 MB** (`~146 MB` loaded idle) |
 | **CER (no-space)** | **0.54%** (6 / 1,117 chars) |
 | **Exact Match (no-space)** | **76 / 80 (95.0%)** |
 | CER (raw, incl. spaces) | **3.35%** (43 / 1,285 chars) |
