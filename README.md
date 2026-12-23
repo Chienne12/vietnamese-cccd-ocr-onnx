@@ -1,28 +1,26 @@
 # Vietnamese CCCD OCR (ONNX Runtime)
 
-Fast, lightweight, pure-CPU OCR pipeline for **Vietnamese Citizen Identity Cards (CCCD / eKYC)** powered by **YOLO11n-pose** and **PP-OCRv6** in **ONNX Runtime** — **no PyTorch required**.
+Fast, lightweight, pure-CPU OCR pipeline for **Vietnamese Citizen Identity Cards (CCCD / eKYC)** powered by **YOLO11n-pose** and **PP-OCRv6** in **ONNX Runtime**.
 
 ![OCR CCCD Test Demo](assets/test_demo.jpg)
 
-> **Demo layout (4×4 grid):** Top half = **Front side** (`F1–F4`, including angled and QR samples). Bottom half = **Back side** (`B1–B4`, with chip, red seal, and two separate fingerprint boxes). Left two columns = **Original Input**. Right two columns = **Output** displaying every detected box and label (`text`, `expiry`, `portrait`, `qr`, `chip_yellow`, `seal_red`, `fingerprint_1`, `fingerprint_2`).
-
 ## Key Features
 
-- **Pure ONNX Runtime (CPU-only):** No PyTorch, PaddlePaddle, or Ultralytics runtime dependencies needed for inference.
-- **Color-preserving masking:** Removes non-text distractions (portrait photo, QR code, gold chip, red seal, and two separate fingerprints) while keeping all text regions in original BGR color for stronger Vietnamese diacritic accuracy.
-- **Full Vietnamese diacritics:** Uses `PP-OCRv6-small-rec-vi` (`18,796`-character dictionary covering all 134/134 Vietnamese accented letters).
-- **Region-aware line ordering:** Separates the front-side bottom-left `expiry` block so expiry dates never interleave with multi-line addresses.
-- **Zero false-positive QR masking:** Combines near-square quad geometry validation, dark monochrome interior classification, and OpenCV QR decoding.
+- **Card Localization & Rectification:** Detects the 4 corners of the CCCD (`front` / `back`) and perspective-warps it into a flat, standard-ratio card (`1280 × 807`).
+- **Tight Non-Text Region Detection & Masking:** Accurately locates and masks the portrait photo border, QR code, gold chip, red seal, and two separate fingerprint boxes while preserving original color for text regions.
+- **Fast Text Detection & Image-to-Text OCR:** Detects text boxes and extracts full Vietnamese text in **~1.17 s** (`det=703.0 ms + rec=471.8 ms`; **~1.44 s** end-to-end including 4-corner detection & masking on 4-core CPU).
 
 ## Pipeline Architecture
 
-1. **Step 1 — 4-Corner Detection & Rectification** ([`preprocess.py`](preprocess.py)): Detects `cccd_front` / `cccd_back` and 4 clockwise corners via `corners.onnx` (`YOLO11n-pose`), then warps to `1280 × 807` (ID-1 aspect ratio).
-2. **Step 2 — Non-Text Detection, Classification & White-Masking** ([`preprocess.py`](preprocess.py)):
-   - *Front:* Tight CIE Lab outward scan for `portrait` + near-square dark-interior `qr` detection & classification.
-   - *Back:* HSV color-blob detection for `chip_yellow` and `seal_red` + low-saturation ridge segmentation separating `fingerprint_1` and `fingerprint_2`.
-3. **Step 3 — Text Line Detection** ([`ocr_engine.py`](ocr_engine.py)): DB text detector via `PP-OCRv6_det_small.onnx`.
-4. **Step 4 — Vietnamese Text Recognition** ([`ocr_engine.py`](ocr_engine.py)): CTC line recognizer via `rec_vi.onnx` + `dict.txt`.
-5. **Step 5 — Region-Aware Sorting** ([`ocr_engine.py`](ocr_engine.py)): Groups lines into `main` and `expiry` regions sorted top-to-bottom, left-to-right.
+```text
+Input Image -> [1] 4-Corner Warp -> [2] Mask Non-Text -> [3] Text Detection -> [4] Vietnamese OCR -> [5] Region Sorting
+```
+
+1. **4-Corner Warp** ([`preprocess.py`](preprocess.py)): Finds the card side (`front`/`back`) and 4 corners, then flattens it to `1280 × 807`.
+2. **Mask Non-Text** ([`preprocess.py`](preprocess.py)): Masks `portrait`/`qr` (front) or `chip_yellow`/`seal_red`/`fingerprint_1`/`fingerprint_2` (back) to white while keeping text in original color.
+3. **Text Detection** ([`ocr_engine.py`](ocr_engine.py)): Locates text line boxes with `PP-OCRv6_det_small.onnx`.
+4. **Vietnamese OCR** ([`ocr_engine.py`](ocr_engine.py)): Reads each cropped line with full Vietnamese diacritics via `rec_vi.onnx` + `dict.txt`.
+5. **Region Sorting** ([`ocr_engine.py`](ocr_engine.py)): Separates `main` and `expiry` blocks, sorted top-to-bottom and left-to-right.
 
 ## Repository Structure
 
@@ -32,7 +30,7 @@ OCR CCCD/
 ├── preprocess.py        # Steps 1-2: 4-corner detection, warp, region masking
 ├── ocr_engine.py        # Steps 3-5: text detection, recognition, line sorting
 ├── benchmark.py         # Evaluation script & 4x4 labeled demo renderer
-├── requirements.txt     # Lightweight CPU dependencies (no PyTorch)
+├── requirements.txt     # Lightweight CPU dependencies
 ├── README.md            # Project documentation & benchmark report
 ├── assets/
 │   └── test_demo.jpg    # 4x4 grid visual demo (front/back, input/output boxes)
@@ -120,7 +118,16 @@ Measured on **15 synthetic test images** (**10 front** including **2 QR samples*
 | `place_of_residence` | 5 | 7.49% | 1.43% | 0/5 (0%) | 3/5 (60%) |
 | `sex` | 10 | 0.00% | **0.00%** | 10/10 (100%) | **10/10 (100%)** |
 
-> Only **6 character errors** occur across 1,117 non-space characters: `ocr_01.jpg` (`issuing_authority`, 2 chars), `ocr_03.jpg` (`place_of_residence`, 1 case char `Số`→`SỐ`), and `qr_01.jpg` (`place_of_origin` + `place_of_residence`, 3 chars: `Nẵng`→`Năng` ×2, `I`→`l`).
+### Errors
+
+6 character edits across 1,117 non-space characters:
+
+| Image | Field | Ground Truth | Prediction | Edits | Reason |
+|---|---|---|---|---:|---|
+| `ocr_01.jpg` | `issuing_authority` | `...TRƯỞNG...VỀ...` | `...TRƯỜNG...VÊ...` | 2 | Small uppercase diacritics on back side (`Ở`→`Ờ`, `Ề`→`Ê`) |
+| `ocr_03.jpg` | `place_of_residence` | `Số 45...` | `SỐ 45...` | 1 | Uppercase/lowercase confusion on accented `ố`→`Ố` |
+| `qr_01.jpg` | `place_of_origin` | `...Đà Nẵng` | `...Đà Năng` | 1 | Dropped tilde diacritic (`ẵ`→`ă`) |
+| `qr_01.jpg` | `place_of_residence` | `...Hải Châu I...Đà Nẵng` | `...Hải Châul...Đà Năng` | 2 | Sans-serif `I`→`l` confusion and dropped tilde (`ẵ`→`ă`) |
 
 ## Known Limitations
 
